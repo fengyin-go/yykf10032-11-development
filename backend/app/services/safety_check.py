@@ -17,8 +17,9 @@ class SafetyCheckService(BaseModuleService):
     ACTION_RULES = {"确认隐患": "已确认", "下达整改": "待确认", "验收整改": "已消除"}
     NEGATIVE_ACTIONS = ["下达整改"]
 
-    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
-        entry, message = super().run_action(entry_id, action)
+    def run_action(self, entry_id: int, action: str, *, person: str | None = None,
+                   remark: str | None = None) -> tuple[dict[str, Any] | None, str]:
+        entry, message = super().run_action(entry_id, action, person=person, remark=remark)
         if entry is not None and action == "确认隐患":
             downstream = run_all_flows_for_module(self.MODULE, entry)
             if downstream:

@@ -29,3 +29,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 接单/改派时指定维修人员，由维修派单服务做接单资格核验。
+    person: str | None = None
